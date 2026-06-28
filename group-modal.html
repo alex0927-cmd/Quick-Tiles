@@ -1,0 +1,21 @@
+<div id="groupManagerModal" class="modal group-manager-modal" style="display: none;">
+    <div class="modal-content group-manager-content">
+        <div class="group-manager-header">
+            <h2>Керування групами</h2>
+            <button id="groupManagerCloseButton" class="group-manager-close" type="button" aria-label="Закрити">×</button>
+        </div>
+        <p class="group-manager-hint">Редагуйте назви груп, додавайте іконки або видаляйте групи з потрібним сценарієм.</p>
+        <div id="groupManagerList" class="group-manager-list"></div>
+    </div>
+
+    <div id="groupDeleteConfirmBox" class="group-delete-confirm-modal hidden" role="dialog" aria-modal="true">
+        <div class="group-delete-confirm-content">
+            <p id="groupDeleteConfirmText"></p>
+            <div class="group-delete-actions">
+                <button id="groupDeleteWithTilesButton" type="button">Видалити групу з плитками</button>
+                <button id="groupDeleteKeepTilesButton" type="button">Видалити групу, плитки перенести в «Без групи»</button>
+                <button id="groupDeleteCancelButton" type="button">Скасувати</button>
+            </div>
+        </div>
+    </div>
+</div>

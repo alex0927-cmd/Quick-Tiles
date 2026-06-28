@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Швидкі Плитки</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <button
+            id="helpToggleButton"
+            class="help-toggle-button"
+            title="Довідка"
+            aria-label="Відкрити довідку"
+            type="button"
+        >
+            ?
+        </button>
+        <button
+            id="settingsToggleButton"
+            class="settings-toggle-button"
+            title="Налаштування"
+            aria-label="Відкрити налаштування"
+            aria-expanded="false"
+            type="button"
+        >
+            ⚙ Налаштування
+        </button>
+        <h1>Швидкі Плитки</h1>
+        
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Пошук за назвою або URL...">
+        </div>
+
+        <div class="settings-panel collapsed" id="settingsPanel">
+            <div class="settings-panel-body hidden" id="settingsPanelBody">
+                <div class="settings-section">
+                    <h2 class="settings-section-title">Швидкі дії</h2>
+                    <div class="quick-actions-grid">
+                        <button class="mode-button" id="editModeButton">Редагувати плитки</button>
+                        <label class="grouping-toggle">
+                            <input type="checkbox" id="showAddTileToggle">
+                            Показувати кнопку «Додати»
+                        </label>
+                        <button class="view-mode-button" id="viewModeButton">Вигляд: плитки</button>
+                        <label class="grouping-toggle">
+                            <input type="checkbox" id="groupingToggle">
+                            Групувати
+                        </label>
+                        <button class="settings-secondary-button full-width-control" id="manageGroupsButton" type="button">Керувати групами</button>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h2 class="settings-section-title">Резервна копія</h2>
+                    <div class="backup-actions-grid">
+                        <button class="settings-secondary-button" id="exportConfigButton">Експорт конфігурації</button>
+                        <button class="settings-secondary-button" id="importConfigButton">Імпорт конфігурації</button>
+                        <input type="file" id="importConfigFileInput" accept=".json,application/json" class="hidden">
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <button
+                        class="settings-secondary-button advanced-toggle-button"
+                        id="tileAppearanceToggleButton"
+                        type="button"
+                        aria-expanded="false"
+                    >
+                        Вигляд плиток
+                    </button>
+                    <div class="settings-grid hidden" id="tileAppearancePanel">
+                        <div class="setting-item top-style-setting">
+                            <span class="setting-item-head">
+                                <span>Оформлення блоку груп</span>
+                                <button type="button" class="setting-reset-button" data-setting-key="groupBackgroundStyle" title="Скинути до стандартного">Скинути</button>
+                            </span>
+                            <select id="groupBackgroundStyleSelect">
+                                <option value="solid">Суцільний</option>
+                                <option value="glass">Скляний</option>
+                                <option value="transparent">Прозорий</option>
+                            </select>
+                            <small class="setting-hint">Працює у режимі «Групувати» для контейнерів груп.</small>
+                        </div>
+                        <div class="setting-item top-style-setting">
+                            <span class="setting-item-head">
+                                <span>Оформлення фону плиток</span>
+                                <button type="button" class="setting-reset-button" data-setting-key="tileBackgroundStyle" title="Скинути до стандартного">Скинути</button>
+                            </span>
+                            <select id="tileBackgroundStyleSelect">
+                                <option value="solid">Суцільний</option>
+                                <option value="glass">Скляний</option>
+                                <option value="transparent">Прозорий</option>
+                            </select>
+                            <small class="setting-hint">Змінює вигляд карток: щільний, скляний або легкий прозорий.</small>
+                        </div>
+                        <button
+                            class="settings-secondary-button advanced-toggle-button"
+                            id="advancedLayoutToggleButton"
+                            type="button"
+                            aria-expanded="false"
+                        >
+                            Розміри та сітка
+                        </button>
+                        <div class="advanced-layout-panel hidden" id="advancedLayoutPanel">
+                            <label class="setting-item">
+                                <span class="setting-item-head">
+                                    <span>Ширина вікна: <strong id="popupWidthValue"></strong></span>
+                                    <button type="button" class="setting-reset-button" data-setting-key="popupWidth" title="Скинути до стандартного">Скинути</button>
+                                </span>
+                                <input type="range" id="popupWidthInput" min="320" max="1000" step="10">
+                            </label>
+                            <label class="setting-item">
+                                <span class="setting-item-head">
+                                    <span>Висота вікна: <strong id="popupHeightValue"></strong></span>
+                                    <button type="button" class="setting-reset-button" data-setting-key="popupHeight" title="Скинути до стандартного">Скинути</button>
+                                </span>
+                                <input type="range" id="popupHeightInput" min="400" max="600" step="10">
+                                <small class="setting-hint">У Chrome висота popup обмежена близько 600px — це ліміт браузера, не розширення.</small>
+                            </label>
+                            <label class="setting-item">
+                                <span class="setting-item-head">
+                                    <span>Розмір іконок: <strong id="iconSizeValue"></strong></span>
+                                    <button type="button" class="setting-reset-button" data-setting-key="iconSize" title="Скинути до стандартного">Скинути</button>
+                                </span>
+                                <input type="range" id="iconSizeInput" min="20" max="96" step="2">
+                            </label>
+                            <label class="setting-item">
+                                <span class="setting-item-head">
+                                    <span>Висота рядків (список): <strong id="listRowHeightValue"></strong></span>
+                                    <button type="button" class="setting-reset-button" data-setting-key="listRowHeight" title="Скинути до стандартного">Скинути</button>
+                                </span>
+                                <input type="range" id="listRowHeightInput" min="40" max="140" step="2">
+                            </label>
+                            <label class="setting-item">
+                                <span class="setting-item-head">
+                                    <span>Розмір плиток: <strong id="tileSizeValue"></strong></span>
+                                    <button type="button" class="setting-reset-button" data-setting-key="tileSize" title="Скинути до стандартного">Скинути</button>
+                                </span>
+                                <input type="range" id="tileSizeInput" min="80" max="220" step="4">
+                            </label>
+                            <label class="setting-item">
+                                <span class="setting-item-head">
+                                    <span>Плиток у ряд: <strong id="columnsCountValue"></strong></span>
+                                    <button type="button" class="setting-reset-button" data-setting-key="columnsCount" title="Скинути до стандартного">Скинути</button>
+                                </span>
+                                <input type="range" id="columnsCountInput" min="1" max="6" step="1">
+                            </label>
+                        </div>
+                        <button
+                            class="settings-secondary-button advanced-toggle-button"
+                            id="colorSettingsToggleButton"
+                            type="button"
+                            aria-expanded="false"
+                        >
+                            Плитки: кольори та наведення
+                        </button>
+                        <div class="advanced-layout-panel hidden" id="colorSettingsPanel">
+                            <label class="setting-item">
+                                <span class="setting-item-head">
+                                    <span>Колір тексту плиток: <strong id="textColorValue"></strong></span>
+                                    <button type="button" class="setting-reset-button" data-setting-key="tileTextColor" title="Скинути до стандартного">Скинути</button>
+                                </span>
+                                <input type="color" id="textColorInput">
+                            </label>
+                            <label class="setting-item">
+                                <span class="setting-item-head">
+                                    <span>Колір тексту при наведенні: <strong id="textHoverColorValue"></strong></span>
+                                    <button type="button" class="setting-reset-button" data-setting-key="tileTextHoverColor" title="Скинути до стандартного">Скинути</button>
+                                </span>
+                                <input type="color" id="textHoverColorInput">
+                            </label>
+                            <label class="setting-item">
+                                <span class="setting-item-head">
+                                    <span>Колір фону плиток: <strong id="tileBackgroundColorValue"></strong></span>
+                                    <button type="button" class="setting-reset-button" data-setting-key="tileBackgroundColor" title="Скинути до стандартного">Скинути</button>
+                                </span>
+                                <input type="color" id="tileBackgroundColorInput">
+                            </label>
+                            <label class="setting-item">
+                                <span class="setting-item-head">
+                                    <span>Колір фону при наведенні: <strong id="tileBackgroundHoverColorValue"></strong></span>
+                                    <button type="button" class="setting-reset-button" data-setting-key="tileBackgroundHoverColor" title="Скинути до стандартного">Скинути</button>
+                                </span>
+                                <input type="color" id="tileBackgroundHoverColorInput">
+                            </label>
+                        </div>
+                        <button
+                            class="settings-secondary-button advanced-toggle-button"
+                            id="tileVisibilityToggleButton"
+                            type="button"
+                            aria-expanded="false"
+                        >
+                            Плитки: що показувати
+                        </button>
+                        <div class="advanced-layout-panel hidden" id="tileVisibilityPanel">
+                            <label class="setting-item setting-item-toggle">
+                                <span>Іконки</span>
+                                <input type="checkbox" id="showTileIconToggle">
+                                <button type="button" class="setting-reset-button" data-setting-key="showTileIcon" title="Скинути до стандартного">Скинути</button>
+                            </label>
+                            <label class="setting-item setting-item-toggle">
+                                <span>Назви</span>
+                                <input type="checkbox" id="showTileNameToggle">
+                                <button type="button" class="setting-reset-button" data-setting-key="showTileName" title="Скинути до стандартного">Скинути</button>
+                            </label>
+                            <label class="setting-item setting-item-toggle">
+                                <span>Посилання</span>
+                                <input type="checkbox" id="showTileUrlToggle">
+                                <button type="button" class="setting-reset-button" data-setting-key="showTileUrl" title="Скинути до стандартного">Скинути</button>
+                            </label>
+                            <label class="setting-item setting-item-toggle">
+                                <span>Групи</span>
+                                <input type="checkbox" id="showTileGroupToggle">
+                                <button type="button" class="setting-reset-button" data-setting-key="showTileGroup" title="Скинути до стандартного">Скинути</button>
+                            </label>
+                            <small class="setting-hint">Має бути увімкнено хоча б один пункт: Іконки, Назви, Посилання або Групи.</small>
+                        </div>
+                        <button
+                            class="settings-secondary-button advanced-toggle-button"
+                            id="groupSettingsToggleButton"
+                            type="button"
+                            aria-expanded="false"
+                        >
+                            Групи: стиль та кольори
+                        </button>
+                        <div class="advanced-layout-panel hidden" id="groupSettingsPanel">
+                            <label class="setting-item">
+                                <span class="setting-item-head">
+                                    <span>Колір блоку груп: <strong id="groupBackgroundColorValue"></strong></span>
+                                    <button type="button" class="setting-reset-button" data-setting-key="groupBackgroundColor" title="Скинути до стандартного">Скинути</button>
+                                </span>
+                                <input type="color" id="groupBackgroundColorInput">
+                            </label>
+                            <label class="setting-item">
+                                <span class="setting-item-head">
+                                    <span>Колір заголовка групи: <strong id="groupTitleColorValue"></strong></span>
+                                    <button type="button" class="setting-reset-button" data-setting-key="groupTitleColor" title="Скинути до стандартного">Скинути</button>
+                                </span>
+                                <input type="color" id="groupTitleColorInput">
+                            </label>
+                        </div>
+                        <button
+                            class="settings-secondary-button advanced-toggle-button"
+                            id="borderSettingsToggleButton"
+                            type="button"
+                            aria-expanded="false"
+                        >
+                            Бордери: керування
+                        </button>
+                        <div class="advanced-layout-panel hidden" id="borderSettingsPanel">
+                            <label class="setting-item setting-item-toggle">
+                                <span>Увімкнути бордери глобально</span>
+                                <input type="checkbox" id="bordersEnabledToggle">
+                                <button type="button" class="setting-reset-button" data-setting-key="bordersEnabled" title="Скинути до стандартного">Скинути</button>
+                            </label>
+                            <label class="setting-item setting-item-toggle">
+                                <span>Бордери плиток</span>
+                                <input type="checkbox" id="tileBordersEnabledToggle">
+                                <button type="button" class="setting-reset-button" data-setting-key="tileBordersEnabled" title="Скинути до стандартного">Скинути</button>
+                            </label>
+                            <label class="setting-item setting-item-toggle">
+                                <span>Бордери блоків груп</span>
+                                <input type="checkbox" id="groupBordersEnabledToggle">
+                                <button type="button" class="setting-reset-button" data-setting-key="groupBordersEnabled" title="Скинути до стандартного">Скинути</button>
+                            </label>
+                            <label class="setting-item setting-item-toggle">
+                                <span>Бордери панелей/секцій</span>
+                                <input type="checkbox" id="panelBordersEnabledToggle">
+                                <button type="button" class="setting-reset-button" data-setting-key="panelBordersEnabled" title="Скинути до стандартного">Скинути</button>
+                            </label>
+                            <label class="setting-item setting-item-toggle">
+                                <span>Бордери кнопок/контролів</span>
+                                <input type="checkbox" id="controlBordersEnabledToggle">
+                                <button type="button" class="setting-reset-button" data-setting-key="controlBordersEnabled" title="Скинути до стандартного">Скинути</button>
+                            </label>
+                            <label class="setting-item setting-item-toggle">
+                                <span>Бордери меню</span>
+                                <input type="checkbox" id="menuBordersEnabledToggle">
+                                <button type="button" class="setting-reset-button" data-setting-key="menuBordersEnabled" title="Скинути до стандартного">Скинути</button>
+                            </label>
+                            <label class="setting-item">
+                                <span class="setting-item-head">
+                                    <span>Товщина бордерів: <strong id="borderWidthValue"></strong></span>
+                                    <button type="button" class="setting-reset-button" data-setting-key="borderWidth" title="Скинути до стандартного">Скинути</button>
+                                </span>
+                                <input type="range" id="borderWidthInput" min="0" max="4" step="1">
+                            </label>
+                            <label class="setting-item">
+                                <span class="setting-item-head">
+                                    <span>Колір бордерів: <strong id="borderColorValue"></strong></span>
+                                    <button type="button" class="setting-reset-button" data-setting-key="borderColor" title="Скинути до стандартного">Скинути</button>
+                                </span>
+                                <input type="color" id="borderColorInput">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="group-filter-row">
+            <select id="groupFilter"></select>
+            <button id="mainViewModeButton" class="main-view-mode-button" type="button">Перемкнути на список</button>
+        </div>
+
+        <div class="buttons-grid" id="buttonsGrid"></div>
+
+        <div id="cellContextMenu" class="context-menu hidden" role="menu" aria-hidden="true">
+            <button id="contextEditButton" class="context-menu-item" type="button" role="menuitem">Редагувати</button>
+        </div>
+        <div id="groupContextMenu" class="context-menu hidden" role="menu" aria-hidden="true">
+            <button id="groupContextRenameButton" class="context-menu-item" type="button" role="menuitem">Перейменувати групу</button>
+            <button id="groupContextDeleteButton" class="context-menu-item danger" type="button" role="menuitem">Видалити групу</button>
+            <button id="groupContextManageButton" class="context-menu-item" type="button" role="menuitem">Керувати групами</button>
+        </div>
+
+        <div id="groupRenameModal" class="modal" style="display: none;">
+            <div class="modal-content group-action-modal-content">
+                <h2 id="groupRenameModalTitle">Перейменувати групу</h2>
+                <input type="text" id="groupRenameInput" placeholder="Нова назва групи">
+                <div class="modal-buttons">
+                    <button id="groupRenameSaveButton" type="button">Зберегти</button>
+                    <button id="groupRenameCancelButton" type="button">Скасувати</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="groupDeleteModal" class="modal" style="display: none;">
+            <div class="modal-content group-action-modal-content">
+                <h2 id="groupDeleteModalTitle">Видалення групи</h2>
+                <p id="groupDeleteModalText" class="group-delete-modal-text"></p>
+                <div class="modal-buttons group-delete-modal-buttons">
+                    <button id="groupDeleteModalPrimaryButton" type="button">Підтвердити</button>
+                    <button id="groupDeleteModalSecondaryButton" type="button">Перенести плитки в «Без групи»</button>
+                    <button id="groupDeleteModalCancelButton" type="button">Скасувати</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="tileVisibilityGuardModal" class="modal" style="display: none;">
+            <div class="modal-content group-action-modal-content">
+                <h2>Недостатньо полів</h2>
+                <p class="group-delete-modal-text">
+                    Має бути увімкнено хоча б один пункт: Іконки, Назви, Посилання або Групи.
+                </p>
+                <div class="modal-buttons group-delete-modal-buttons">
+                    <button id="tileVisibilityGuardOkButton" type="button">Зрозуміло</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="helpModal" class="modal" style="display: none;">
+            <div class="modal-content help-modal-content">
+                <div class="help-modal-header">
+                    <h2>Довідка по розширенню</h2>
+                    <button id="helpModalCloseButton" class="help-modal-close" type="button" aria-label="Закрити довідку">×</button>
+                </div>
+
+                <div class="help-modal-body">
+                    <section class="help-section">
+                        <h3>Що це за розширення</h3>
+                        <p>
+                            Швидкі Плитки — персональна панель швидкого доступу до сайтів. Створюйте плитки, групуйте їх, сортуйте,
+                            налаштовуйте вигляд і керуйте відображенням під себе. Дані зберігаються лише локально у вашому браузері.
+                        </p>
+                    </section>
+
+                    <section class="help-section">
+                        <h3>Основні дії</h3>
+                        <ul>
+                            <li><strong>Пошук</strong> — фільтрує плитки за назвою або URL.</li>
+                            <li><strong>Перемикання виду</strong> — показ у вигляді плиток або списку.</li>
+                            <li><strong>Редагування плиток</strong> — змінює назву, URL, групу, іконку.</li>
+                            <li><strong>Перетягування</strong> — у режимі редагування можна міняти порядок плиток.</li>
+                        </ul>
+                    </section>
+
+                    <section class="help-section">
+                        <h3>Групи</h3>
+                        <ul>
+                            <li><strong>Групувати</strong> — вмикає груповий режим відображення.</li>
+                            <li><strong>Керувати групами</strong> — окрема модалка для перейменування і видалення груп.</li>
+                            <li><strong>ПКМ по групі</strong> — контекстне меню: перейменувати, видалити/очистити, перейти до менеджера.</li>
+                            <li><strong>Без групи</strong> — системна група: її не можна видалити, тільки очистити.</li>
+                        </ul>
+                    </section>
+
+                    <section class="help-section">
+                        <h3>Налаштування вигляду</h3>
+                        <ul>
+                            <li><strong>Розміри та сітка</strong> — ширина popup, розмір іконок, висота рядка, розмір плиток, кількість колонок.</li>
+                            <li><strong>Плитки: кольори та наведення</strong> — колір тексту/фону і hover-станів.</li>
+                            <li><strong>Плитки: що показувати</strong> — вмикання/вимикання іконки, назви, посилання, групи.</li>
+                            <li><strong>Групи: стиль та кольори</strong> — колір і стиль контейнерів груп.</li>
+                            <li><strong>Бордери</strong> — глобальне вкл/викл та окремо по типах елементів.</li>
+                        </ul>
+                    </section>
+
+                    <section class="help-section">
+                        <h3>Сортування та фільтри</h3>
+                        <ul>
+                            <li>Коли <strong>Групувати увімкнено</strong> — селект працює як <strong>фільтр груп</strong>.</li>
+                            <li>Коли <strong>Групувати вимкнено</strong> — той самий селект працює як <strong>сортування</strong> (назва/URL/нові/старі).</li>
+                        </ul>
+                    </section>
+
+                    <section class="help-section">
+                        <h3>Іконки</h3>
+                        <p>
+                            Іконки можуть братись із URL сайту, з відкритих вкладок або з вашого файлу. Якщо favicon недоступний, використовується fallback-іконка.
+                        </p>
+                    </section>
+
+                    <section class="help-section">
+                        <h3>Експорт та імпорт</h3>
+                        <ul>
+                            <li><strong>Експорт</strong> — зберігає поточну конфігурацію у JSON.</li>
+                            <li><strong>Імпорт</strong> — відновлює конфігурацію з файлу (з попередженням про заміну даних).</li>
+                        </ul>
+                    </section>
+
+                    <section class="help-section">
+                        <h3>Порада</h3>
+                        <p>
+                            Якщо після великих змін стилю щось виглядає не так, відкрийте налаштування відповідного блоку та натисніть
+                            <strong>Скинути</strong> для конкретного параметра.
+                        </p>
+                    </section>
+
+                    <section class="help-section help-section-meta">
+                        <p class="help-version">Швидкі Плитки · версія <span id="helpExtensionVersion"></span></p>
+                    </section>
+                </div>
+
+                <div class="modal-buttons">
+                    <button id="helpModalOkButton" type="button">Зрозуміло</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальне вікно для додавання/редагування -->
+        <div id="modal" class="modal">
+            <div class="modal-content">
+                <h2 id="modalTitle">Додати нову кнопку</h2>
+                <input type="text" id="buttonName" placeholder="Назва кнопки">
+                <input type="url" id="buttonUrl" placeholder="URL (наприклад, https://google.com)">
+                <select id="buttonGroupSelect"></select>
+                <input type="text" id="buttonGroupCustom" placeholder="Назва нової групи">
+                <input type="text" id="buttonIcon" placeholder="URL іконки (залиште порожнім для стандартної)">
+                <label class="icon-file-label" for="buttonIconFile">Або вибрати іконку з ПК</label>
+                <input type="file" id="buttonIconFile" accept="image/*">
+                <div class="icon-source-hint" id="iconSourceHint">Якщо вибрані і URL, і файл, пріоритет у файла.</div>
+                <img id="iconPreview" class="icon-preview hidden" alt="Попередній перегляд іконки">
+                <div class="modal-buttons">
+                    <button id="saveButton">Зберегти</button>
+                    <button id="cancelButton">Скасувати</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="lib/shared.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>

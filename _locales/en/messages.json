@@ -1,0 +1,18 @@
+{
+  "extName": {
+    "message": "Quick Tiles — Access Panel",
+    "description": "Extension display name"
+  },
+  "extShortName": {
+    "message": "Quick Tiles",
+    "description": "Short extension name"
+  },
+  "extDescription": {
+    "message": "Personal quick-access panel for websites: tiles, groups, search, appearance settings, and backup.",
+    "description": "Extension description"
+  },
+  "actionTitle": {
+    "message": "Open quick access panel",
+    "description": "Toolbar button tooltip"
+  }
+}

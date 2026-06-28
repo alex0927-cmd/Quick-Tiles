@@ -1,0 +1,18 @@
+{
+  "extName": {
+    "message": "Швидкі Плитки — Панель доступу",
+    "description": "Extension display name"
+  },
+  "extShortName": {
+    "message": "Швидкі Плитки",
+    "description": "Short extension name"
+  },
+  "extDescription": {
+    "message": "Персональна панель швидкого доступу до сайтів: плитки, групи, пошук, налаштування вигляду та резервне копіювання.",
+    "description": "Extension description"
+  },
+  "actionTitle": {
+    "message": "Відкрити панель швидкого доступу",
+    "description": "Toolbar button tooltip"
+  }
+}
