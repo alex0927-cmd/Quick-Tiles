@@ -2,6 +2,11 @@
 
 Розширення Chrome для швидкого доступу до сайтів через настроювану панель плиток у панелі інструментів.
 
+<img width="424" height="464" alt="image" src="https://github.com/user-attachments/assets/cdd67213-8826-4e28-9418-97a4646b0f75" />
+<img width="425" height="577" alt="image" src="https://github.com/user-attachments/assets/ab2fae63-1176-4036-bbbf-0663f5d0ec40" />
+<img width="423" height="500" alt="image" src="https://github.com/user-attachments/assets/b56e4484-3b0d-4aad-b048-527a6f245de6" />
+
+
 ## Можливості
 
 - Плитки та список
